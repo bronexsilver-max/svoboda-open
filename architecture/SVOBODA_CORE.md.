@@ -1,0 +1,201 @@
+
+# SVOBODA CORE
+
+**Project:** SVOBODA OPEN  
+**Document:** CORE-ARCH-001  
+**Version:** 0.1  
+**Status:** Proposed Architecture
+
+## 1. Purpose
+
+SVOBODA CORE is the central connectivity management component of the SVOBODA OPEN platform.
+
+Its purpose is to monitor network conditions, evaluate available connection transports, manage connection states and maintain connectivity whenever technically possible.
+
+## 2. Architectural Principles
+
+- Modular design
+- Transport independence
+- Adaptive connection management
+- Security by design
+- Cross-platform compatibility
+- Reproducible testing
+- No custom cryptographic algorithms
+
+## 3. Core Modules
+
+### 3.1 Network Diagnostics
+
+Responsibilities:
+
+- Check Internet connectivity
+- Measure latency and packet loss
+- Test DNS resolution
+- Detect connection interruptions
+- Record network state changes
+
+### 3.2 Transport Manager
+
+Responsibilities:
+
+- Maintain a registry of supported transports
+- Check transport availability
+- Start and stop transport sessions
+- Report transport health
+- Provide a unified interface to other modules
+
+### 3.3 Adaptive Controller
+
+Responsibilities:
+
+- Analyze diagnostic results
+- Evaluate transport reliability
+- Select an available transport
+- Switch transports when necessary
+- Avoid unstable switching loops
+
+Transport selection must be based on measurable results rather than assumptions.
+
+### 3.4 Connection Recovery
+
+Responsibilities:
+
+- Detect failed sessions
+- Attempt reconnection
+- Apply configurable retry intervals
+- Restore the previous connection state when possible
+- Report recovery results
+
+### 3.5 Security Manager
+
+Responsibilities:
+
+- Protect sensitive configuration data
+- Use established cryptographic implementations
+- Prevent accidental credential exposure
+- Support secure configuration storage
+- Provide DNS leak protection where supported
+- Support a Kill Switch where supported
+
+### 3.6 Telemetry and Logging
+
+Responsibilities:
+
+- Record technical events
+- Measure system performance
+- Support debugging
+- Avoid collecting unnecessary personal information
+
+Logs must never contain private keys, passwords, authentication tokens or complete sensitive connection configurations.
+
+## 4. Proposed System Architecture
+
+The initial architecture consists of:
+
+1. Network Diagnostics
+2. Transport Manager
+3. Adaptive Controller
+4. Connection Recovery
+5. Security Manager
+6. Telemetry and Logging
+7. Platform Integration Layer
+
+The modules communicate through documented interfaces.
+
+## 5. Connection Lifecycle
+
+Proposed connection states:
+
+- DISCONNECTED
+- DIAGNOSING
+- SELECTING_TRANSPORT
+- CONNECTING
+- CONNECTED
+- DEGRADED
+- RECOVERING
+- ERROR
+
+The controller must handle state transitions safely and predictably.
+
+## 6. Adaptive Transport Selection
+
+The initial selection algorithm should consider:
+
+- Connection success rate
+- Latency
+- Packet loss
+- Throughput
+- Recent connection failures
+- Resource consumption
+
+The algorithm must support configurable priorities and minimum reliability thresholds.
+
+A transport should not be selected merely because it is theoretically available.
+
+## 7. Platform Support
+
+Initial targets:
+
+- Android
+- Windows
+
+Possible future targets:
+
+- Linux
+
+Platform-specific networking operations should remain separate from the shared core logic.
+
+## 8. Proposed Development Technology
+
+Technologies to evaluate:
+
+- Rust or Go for core networking components
+- Kotlin for Android integration
+- C# or Rust for Windows integration
+- Established VPN and proxy implementations for transport modules
+
+Final technology choices require technical evaluation.
+
+## 9. Security Requirements
+
+- No custom cryptography
+- Secure handling of credentials
+- Least-privilege operation
+- Explicit user control
+- Privacy-preserving diagnostics
+- Independent security review
+- Clear failure reporting
+
+## 10. Initial Implementation Milestones
+
+### Milestone 1
+Define module interfaces and connection states.
+
+### Milestone 2
+Implement basic network diagnostics.
+
+### Milestone 3
+Integrate one established transport.
+
+### Milestone 4
+Implement transport health monitoring.
+
+### Milestone 5
+Add adaptive selection and recovery.
+
+### Milestone 6
+Build initial Android and Windows integrations.
+
+## 11. Open Engineering Questions
+
+1. Should the shared core be written in Rust or Go?
+2. How should platform-specific VPN APIs be integrated?
+3. How should transport health be scored?
+4. How can switching avoid unnecessary reconnections?
+5. How should configuration and credentials be stored securely?
+
+These questions remain open for community discussion.
+
+---
+
+**SVOBODA OPEN — Open Access. No Digital Borders.**
