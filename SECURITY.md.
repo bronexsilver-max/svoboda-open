@@ -1,0 +1,101 @@
+
+# Security Policy
+
+**Project:** SVOBODA OPEN  
+**Status:** Initial Security Policy  
+**Version:** 0.1
+
+## 1. Our Commitment
+
+Security and user privacy are fundamental principles of SVOBODA OPEN.
+
+We aim to develop software that protects sensitive information, uses established cryptographic standards and minimizes security risks.
+
+## 2. Supported Versions
+
+SVOBODA OPEN is currently in its initial research and architecture phase.
+
+There are no stable production releases yet.
+
+Security policies will be updated as the project develops.
+
+## 3. Reporting a Vulnerability
+
+If you discover a potential security vulnerability, please do not publish sensitive technical details in a public issue.
+
+Use GitHub's private vulnerability reporting feature if it is enabled for this repository.
+
+If private reporting is unavailable, contact the project maintainers through a private communication channel before disclosing technical details publicly.
+
+Please include:
+
+- A description of the vulnerability
+- Potential impact
+- Affected component, if known
+- Steps to reproduce, where safe
+- Suggested mitigation, if available
+
+Do not include real user credentials, private keys or personal data.
+
+## 4. Responsible Disclosure
+
+We encourage responsible disclosure.
+
+Researchers should:
+
+- Avoid accessing other people's data
+- Avoid disrupting services
+- Avoid destructive testing
+- Avoid publishing exploitable details before coordinated disclosure
+- Give maintainers reasonable time to investigate and respond
+
+## 5. Security Development Principles
+
+The project follows these principles:
+
+- No custom cryptographic algorithms
+- Use established and maintained cryptographic libraries
+- Secure storage of credentials
+- Least-privilege permissions
+- Privacy-preserving diagnostics
+- Minimal collection of user data
+- Dependency review
+- Code review
+- Automated testing
+- Independent security audits where possible
+
+## 6. Sensitive Information
+
+Never commit or publish:
+
+- Passwords
+- Private keys
+- Authentication tokens
+- UUIDs and private connection identifiers
+- Production server credentials
+- Personal user information
+- Complete private VPN configurations
+
+Use placeholders in examples and documentation.
+
+## 7. Security Status
+
+SVOBODA OPEN is an early-stage project.
+
+The existence of this policy does not mean that the software has already passed an independent security audit or is ready for production use.
+
+Security claims must be supported by verifiable evidence.
+
+## 8. Future Improvements
+
+As development progresses, this policy may be expanded with:
+
+- A dedicated security contact
+- Vulnerability response timelines
+- Security audit reports
+- Supported release versions
+- A formal vulnerability disclosure process
+
+---
+
+**SVOBODA OPEN — Security, Privacy and Open Access.**
