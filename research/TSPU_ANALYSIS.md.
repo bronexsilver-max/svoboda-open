@@ -1,0 +1,101 @@
+
+# TSPU and DPI: Research and Technical Analysis
+
+**Project:** SVOBODA OPEN  
+**Document:** TSPU-ANALYSIS-001  
+**Status:** Initial research specification  
+**Version:** 0.1
+
+## 1. Research Objective
+
+The objective of this research is to study Russia's TSPU network filtering infrastructure and investigate technical approaches that may help maintain reliable access to the global Internet.
+
+We aim to understand how network restrictions affect connectivity and how open-source technologies can improve connection availability.
+
+## 2. What Is TSPU?
+
+TSPU stands for Technical Means of Countering Threats.
+
+It refers to network infrastructure used by Russian telecommunications operators to implement traffic filtering and restrictions.
+
+The exact configuration and filtering capabilities may differ between operators and network environments.
+
+## 3. Research Areas
+
+We propose studying the following categories of network interference:
+
+- DNS manipulation and filtering
+- IP address blocking
+- TCP connection interference
+- TLS and SNI filtering
+- UDP and QUIC restrictions
+- Protocol identification
+- Traffic classification and statistical analysis
+- Connection throttling and disruption
+
+These categories are research areas. Their presence and effectiveness must be established through measurements.
+
+## 4. Existing Technologies
+
+The project will investigate established technologies, including:
+
+- WireGuard
+- AmneziaWG
+- Xray
+- REALITY
+- SOCKS5
+- HTTPS-based proxy transports
+- Other documented tunneling and connectivity technologies
+
+We will compare their availability, performance, security and limitations under different network conditions.
+
+## 5. Central Research Hypothesis
+
+An adaptive multi-transport architecture that monitors connectivity, evaluates available transports and automatically recovers interrupted connections may provide better access continuity than a system relying on a single fixed transport.
+
+This hypothesis requires experimental validation.
+
+## 6. Proposed Experiments
+
+Experiments should be conducted using authorized servers, devices and networks.
+
+Measurements should include:
+
+- Connection success rate
+- Connection establishment time
+- Latency
+- Packet loss
+- Throughput
+- DNS availability
+- Recovery time
+- CPU and memory consumption
+
+Results should include the network type, operator where known, date, time, test configuration and limitations.
+
+## 7. Research Principles
+
+- Reproducible measurements
+- Transparent methodology
+- User privacy
+- No collection of unnecessary personal data
+- Established cryptographic implementations
+- Independent verification
+- Honest reporting of failures and limitations
+
+## 8. Open Questions
+
+1. Which filtering mechanisms have the greatest impact on connectivity?
+2. How reliably can interference be distinguished from ordinary network failures?
+3. Can multiple transport methods improve availability?
+4. How quickly can an adaptive system recover from interruptions?
+5. How do results differ between mobile and fixed networks?
+
+## 9. Expected Outcome
+
+The expected outcome is a documented research foundation for SVOBODA CORE and a set of reproducible experiments that can guide implementation.
+
+This document is an evolving research specification, not a claim that all listed mechanisms have been independently verified.
+
+---
+
+**SVOBODA OPEN — Open Access. No Digital Borders.**
